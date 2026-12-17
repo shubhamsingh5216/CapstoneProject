@@ -1,0 +1,21 @@
+
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables and credentials
+.env
+
+# Excel credentials
+test_data/TestData.xlsx
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Pytest cache
+.pytest_cache/
+
+# Test reports
+reports/
+*.html
