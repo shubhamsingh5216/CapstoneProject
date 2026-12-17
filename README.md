@@ -1,91 +1,216 @@
 
 # Guru99 Bank Automation Testing Framework
 
-## Project Overview
-An automation testing framework for the Guru99 Bank application using Python, Selenium WebDriver, Pytest, and the Page Object Model (POM).
+Automated UI tests for the Guru99 Bank demo application, built with Python, Selenium WebDriver, Pytest, and the Page Object Model (POM). The suite checks the login page, signs in with credentials supplied from an Excel workbook, and verifies the manager page.
 
-## Technologies Used
-- Python
-- Selenium WebDriver
-- Pytest
-- Page Object Model (POM)
-- OpenPyXL
-- python-dotenv
-- pytest-html
+> **Note:** These tests use the public Guru99 demo site. The site, its test accounts, and its availability are managed externally and may change. Use credentials that are valid for the demo environment; do not use personal or production credentials.
 
-## Project Structure
+## Contents
 
+- [Features](#features)
+- [Technology stack](#technology-stack)
+- [Project structure](#project-structure)
+- [Prerequisites](#prerequisites)
+- [Installation and configuration](#installation-and-configuration)
+- [Running the tests](#running-the-tests)
+- [Test cases and screenshots](#test-cases-and-screenshots)
+- [HTML reports](#html-reports)
+- [Troubleshooting](#troubleshooting)
+- [Security](#security)
+
+## Features
+
+- Browser UI automation using Selenium WebDriver.
+- Pytest fixtures for browser setup and teardown.
+- Page Object Model classes for the login and manager pages.
+- Login credentials read from `test_data/TestData.xlsx` rather than embedded in test code.
+- Browser and expected page titles configured through a local `.env` file.
+- Optional self-contained HTML test reports.
+- Per-test screenshot slots below, ready for screenshots to be added to the repository.
+
+## Technology stack
+
+- Python 3.10 or later (recommended; the pinned Pytest version requires a recent Python release).
+- Selenium WebDriver 4.
+- Pytest and pytest-html.
+- OpenPyXL for reading Excel test data.
+- python-dotenv for local configuration.
+- Google Chrome or Microsoft Edge.
+
+Selenium 4 includes Selenium Manager, which can resolve a compatible browser driver automatically in typical setups. The selected browser must still be installed, and first-time driver setup may require an internet connection.
+
+## Project structure
+
+```text
 CapstoneProject/
-- pages/
-  - login_page.py
-  - manager_home_page.py
-- tests/
-  - test_guru99.py
-- utilities/
-  - excel_reader.py
-- test_data/
-  - TestData.xlsx
-- .env
-- .gitignore
-- conftest.py
-- pytest.ini
-- requirements.txt
-- README.md
+├── pages/
+│   ├── login_page.py
+│   └── manager_home_page.py
+├── reports/                    # Local generated reports (ignored by Git)
+├── test_data/
+│   └── TestData.xlsx            # Create locally; do not commit
+├── tests/
+│   └── test_guru99.py
+├── utilities/
+│   └── excel_reader.py
+├── screenshots/                 # Add test evidence here (create this folder)
+├── .env                         # Create locally; do not commit
+├── .gitignore
+├── conftest.py
+├── pytest.ini
+├── requirements.txt
+└── README.md
+```
 
-## Test Cases
+## Prerequisites
 
-1. Verify the Guru99 login page title.
-2. Verify User ID, Password, LOGIN and RESET elements.
-3. Verify successful login using credentials from Excel.
-4. Verify the Manager Home Page title.
-5. Verify Manager and New Customer hyperlinks.
+1. Install Python 3.10 or later and ensure `python` and `pip` are available in your terminal. On Windows, the Python installer option to add Python to `PATH` is useful.
+2. Install either Google Chrome or Microsoft Edge.
+3. Clone the GitHub repository and open its project folder in VS Code or a terminal.
+4. Have valid Guru99 demo login credentials available for the login tests (TC3–TC5).
 
-## Setup Instructions
+## Installation and configuration
 
-1. Clone the repository.
-2. Create a virtual environment:
+The commands below are for Windows PowerShell. Run them from the project root (the folder containing `requirements.txt`).
 
-   python -m venv venv
+### 1. Create and activate a virtual environment
 
-3. Activate it on Windows:
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
 
-   venv\Scripts\activate
+If PowerShell prevents activation due to its execution policy, activate the environment from Command Prompt instead with `.venv\Scripts\activate.bat`, or use the appropriate policy permitted by your machine administrator.
 
-4. Install dependencies:
+### 2. Install the project dependencies
 
-   pip install -r requirements.txt
+```powershell
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
 
-5. Create a .env file with:
+The dependency versions are pinned in `requirements.txt` for repeatable installs. If installation fails, confirm that the virtual environment is active and that the Python version meets the prerequisites.
 
-   BASE_URL=https://demo.guru99.com/V4/
-   BROWSER=chrome
-   LOGIN_PAGE_TITLE=Guru99 Bank Home Page
-   MANAGER_PAGE_TITLE=Guru99 Bank Manager HomePage
+### 3. Create the local environment file
 
-6. Create test_data/TestData.xlsx with columns:
+Create a file named `.env` in the project root and add the following settings:
 
-   UserID | Password
+```dotenv
+BASE_URL=https://demo.guru99.com/V4/
+BROWSER=chrome
+LOGIN_PAGE_TITLE=Guru99 Bank Home Page
+MANAGER_PAGE_TITLE=Guru99 Bank Manager HomePage
+```
 
-   Add your own generated Guru99 credentials in row 2.
+For Microsoft Edge, change `BROWSER=chrome` to `BROWSER=edge`. The value must be lowercase. Keep the two page-title values as shown unless the application changes its titles.
 
-## Execute Tests
+### 4. Prepare the Excel login data
 
-Run all tests:
+Create `test_data/TestData.xlsx` locally. In the first worksheet, put the credential headers in row 1 and the demo credentials in row 2:
 
+| Cell | Value |
+| --- | --- |
+| A1 | UserID |
+| B1 | Password |
+| A2 | Your Guru99 demo User ID |
+| B2 | Your Guru99 demo password |
+
+The framework reads the login values from cells **A2** and **B2** of the active worksheet. Do not put real personal, work, or production credentials in this workbook.
+
+## Running the tests
+
+Make sure the virtual environment is active and the `.env` file and Excel workbook are ready. Run commands from the project root.
+
+Run the complete test suite:
+
+```powershell
 pytest
+```
 
-Generate an HTML report:
+Run one test by its Pytest function name:
 
+```powershell
+pytest tests/test_guru99.py::test_login_page_title -v -s
+```
+
+Other test function names are `test_login_page_elements`, `test_successful_login`, `test_manager_home_page_title`, and `test_manager_home_page_links`.
+
+The browser opens for each test and is closed after the test finishes. Pytest's configured options already enable verbose output and print statements; `-v -s` can also be supplied explicitly.
+
+## Test cases and screenshots
+
+The screenshot links below are **image placeholders**. To make them display on GitHub, create a `screenshots` folder in the repository root, save each corresponding screenshot with the exact filename shown, and commit the image files. If your screenshots use different names or formats, update the link paths accordingly. Capture the page state that demonstrates the test result; avoid including passwords or other sensitive information.
+
+### TC1 — Login page title
+
+- **Test:** `test_login_page_title`
+- **Purpose:** Confirms that the login page title matches `LOGIN_PAGE_TITLE` from `.env`.
+- **Evidence to capture:** Guru99 login page loaded in the browser, with the page title visible if possible.
+- **Screenshot file:** `screenshots/TC1_Login_Page_Title.png`
+
+![TC1 - Guru99 login page title](screenshots/TC1_Login_Page_Title.png)
+
+### TC2 — Login page elements
+
+- **Test:** `test_login_page_elements`
+- **Purpose:** Confirms that the User ID field, Password field, LOGIN button, and RESET button are displayed.
+- **Evidence to capture:** The login form with all four elements visible.
+- **Screenshot file:** `screenshots/TC2_Login_Page_Elements.png`
+
+![TC2 - Login page elements](screenshots/TC2_Login_Page_Elements.png)
+
+### TC3 — Successful login with Excel credentials
+
+- **Test:** `test_successful_login`
+- **Purpose:** Reads the credentials from cells A2 and B2 in the workbook, logs in, and checks that the manager page loads with the expected title.
+- **Evidence to capture:** The Manager Home Page after successful login. Do not show the password in the screenshot.
+- **Screenshot file:** `screenshots/TC3_Successful_Login.png`
+
+![TC3 - Successful login](screenshots/TC3_Successful_Login.png)
+
+### TC4 — Manager Home Page title
+
+- **Test:** `test_manager_home_page_title`
+- **Purpose:** Logs in and confirms the Manager Home Page title matches `MANAGER_PAGE_TITLE` from `.env`.
+- **Evidence to capture:** The Manager Home Page after login, with the title visible if possible.
+- **Screenshot file:** `screenshots/TC4_Manager_Home_Page_Title.png`
+
+![TC4 - Manager Home Page title](screenshots/TC4_Manager_Home_Page_Title.png)
+
+### TC5 — Manager Home Page links
+
+- **Test:** `test_manager_home_page_links`
+- **Purpose:** Logs in and checks that the Manager and New Customer hyperlinks are displayed.
+- **Evidence to capture:** The Manager Home Page with both links visible.
+- **Screenshot file:** `screenshots/TC5_Manager_Home_Page_Links.png`
+
+![TC5 - Manager Home Page links](screenshots/TC5_Manager_Home_Page_Links.png)
+
+## HTML reports
+
+Generate a self-contained HTML report with:
+
+```powershell
 pytest --html=reports/report.html --self-contained-html
+```
 
-## Browser Support
+Open `reports/report.html` in a browser to review the test results. The `reports/` folder and HTML files are ignored by Git in this project, so generated reports remain local unless you intentionally change the repository's ignore rules.
 
-The framework supports:
-- Google Chrome
-- Microsoft Edge
+## Troubleshooting
 
-Set BROWSER in the .env file to chrome or edge.
+| Problem | What to check |
+| --- | --- |
+| `Unsupported browser. Choose chrome or edge.` | Ensure `.env` exists in the project root and `BROWSER` is set to exactly `chrome` or `edge`. |
+| `.env` values are missing or the browser does not open the expected page | Check the spelling and values of `BASE_URL`, `LOGIN_PAGE_TITLE`, and `MANAGER_PAGE_TITLE`. |
+| Excel workbook/file not found | Create `test_data/TestData.xlsx` in the project root's `test_data` folder. |
+| User ID or Password is missing in Excel | Add non-empty values to cells A2 and B2 of the workbook's active worksheet. |
+| Login tests fail while the first two tests pass | Confirm the demo credentials are valid and that the external demo site is available. TC3–TC5 require a successful login. |
+| Browser driver startup fails | Confirm the browser is installed, internet access is available for Selenium Manager's initial setup, and the browser is up to date. |
+| Dependency import errors | Activate the project's virtual environment and reinstall with `python -m pip install -r requirements.txt`. |
 
 ## Security
 
-Do not upload .env or test_data/TestData.xlsx to GitHub because they contain private configuration and login credentials.
+- Do not commit `.env` or `test_data/TestData.xlsx`; both are listed in `.gitignore` because they may contain credentials or private configuration.
+- Use only disposable/demo credentials. Never store production or personal account credentials in test data.
+- Review screenshots before committing them. Crop, blur, or exclude account identifiers and any sensitive values.
+- Test reports may contain page details or execution output. Review them before sharing publicly.
