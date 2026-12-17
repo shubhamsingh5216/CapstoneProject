@@ -1,4 +1,3 @@
-
 # Guru99 Bank Automation Testing Framework
 
 Automated UI tests for the Guru99 Bank demo application, built with Python, Selenium WebDriver, Pytest, and the Page Object Model (POM). The suite checks the login page, signs in with credentials supplied from an Excel workbook, and verifies the manager page.
@@ -112,8 +111,10 @@ Create `test_data/TestData.xlsx` locally. In the first worksheet, put the creden
 | --- | --- |
 | A1 | UserID |
 | B1 | Password |
-| A2 | Your Guru99 demo User ID |
-| B2 | Your Guru99 demo password |
+| A2 | `mngr670584` |
+| B2 | `agAsAdA` |
+
+> **Demo credential note:** The credentials above are for the public Guru99 demo environment and may expire or be reset by the site. They should not be reused for any real or production account.
 
 The framework reads the login values from cells **A2** and **B2** of the active worksheet. Do not put real personal, work, or production credentials in this workbook.
 
