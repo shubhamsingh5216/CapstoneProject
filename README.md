@@ -149,7 +149,7 @@ The screenshots below document test evidence for each case. Browser and terminal
 
 #### Test case output
 
-![TC1 test case output](https://raw.githubusercontent.com/shubhamsingh5216/CapstoneProject/main/screenshots/TC1TestCaseoutput.png)
+![TC1 test case output](./screenshots/TC1TestCaseoutput.png)
 
 #### Test case terminal
 
