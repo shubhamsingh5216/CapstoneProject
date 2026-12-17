@@ -149,19 +149,19 @@ The screenshots below document test evidence for each case. Browser and terminal
 
 #### Test case output
 
-![TC1 test case output](screenshots/TC1TestCaseoutput.png)
+![TC1 test case output](https://raw.githubusercontent.com/shubhamsingh5216/CapstoneProject/main/screenshots/TC1TestCaseoutput.png)
 
 #### Test case terminal
 
-![TC1 test case terminal output](screenshots/TC1TestCaseTerminal.png)
+![TC1 test case terminal output](https://raw.githubusercontent.com/shubhamsingh5216/CapstoneProject/main/screenshots/TC1TestCaseTerminal.png)
 
 #### HTML report output
 
-![TC1 HTML report output](screenshots/TC1Reportoutput.png)
+![TC1 HTML report output](https://raw.githubusercontent.com/shubhamsingh5216/CapstoneProject/main/screenshots/TC1Reportoutput.png)
 
 #### HTML report terminal
 
-![TC1 HTML report terminal output](screenshots/TC1ReportTerminal.png)
+![TC1 HTML report terminal output](https://raw.githubusercontent.com/shubhamsingh5216/CapstoneProject/main/screenshots/TC1ReportTerminal.png)
 
 ### TC2 — Login page elements
 
