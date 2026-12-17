@@ -140,16 +140,28 @@ The browser opens for each test and is closed after the test finishes. Pytest's 
 
 ## Test cases and screenshots
 
-The screenshot links below are **image placeholders**. To make them display on GitHub, create a `screenshots` folder in the repository root, save each corresponding screenshot with the exact filename shown, and commit the image files. If your screenshots use different names or formats, update the link paths accordingly. Capture the page state that demonstrates the test result; avoid including passwords or other sensitive information.
+The screenshots below document test evidence for each case. Browser and terminal screenshots should be reviewed before committing; crop or blur any sensitive values or account details.
 
 ### TC1 — Login page title
 
 - **Test:** `test_login_page_title`
 - **Purpose:** Confirms that the login page title matches `LOGIN_PAGE_TITLE` from `.env`.
-- **Evidence to capture:** Guru99 login page loaded in the browser, with the page title visible if possible.
-- **Screenshot file:** `screenshots/TC1_Login_Page_Title.png`
 
-![TC1 - Guru99 login page title](screenshots/TC1_Login_Page_Title.png)
+#### Test case output
+
+![TC1 test case output](screenshots/TC1TestCaseoutput.png)
+
+#### Test case terminal
+
+![TC1 test case terminal output](screenshots/TC1TestCaseTerminal.png)
+
+#### HTML report output
+
+![TC1 HTML report output](screenshots/TC1Reportoutput.png)
+
+#### HTML report terminal
+
+![TC1 HTML report terminal output](screenshots/TC1ReportTerminal.png)
 
 ### TC2 — Login page elements
 
