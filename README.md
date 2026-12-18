@@ -218,10 +218,22 @@ The screenshots below document test evidence for each case. Browser and terminal
 
 - **Test:** `test_manager_home_page_title`
 - **Purpose:** Logs in and confirms the Manager Home Page title matches `MANAGER_PAGE_TITLE` from `.env`.
-- **Evidence to capture:** The Manager Home Page after login, with the title visible if possible.
-- **Screenshot file:** `screenshots/TC4_Manager_Home_Page_Title.png`
 
-![TC4 - Manager Home Page title](screenshots/TC4_Manager_Home_Page_Title.png)
+#### Test case terminal
+
+![TC4 test case terminal output](./screenshots/TC4TestCaseTerminal.png)
+
+#### Test case output
+
+![TC4 test case output](./screenshots/TC4TestCaseoutput.png)
+
+#### HTML report terminal
+
+![TC4 HTML report terminal output](./screenshots/TC4ReportTerminal.png)
+
+#### HTML report output
+
+![TC4 HTML report output](./screenshots/TC4Report.png)
 
 ### TC5 — Manager Home Page links
 
