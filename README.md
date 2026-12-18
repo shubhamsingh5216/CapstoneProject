@@ -256,6 +256,20 @@ The screenshots below document test evidence for each case. Browser and terminal
 
 ![TC5 HTML report output](./screenshots/TC5Report.png)
 
+### All test cases
+
+#### Complete test suite terminal
+
+![All test cases terminal output](./screenshots/ALLTesTCaseTerminal.png)
+
+#### Complete test suite HTML report
+
+![All test cases HTML report output](./screenshots/TestCaseReport.png)
+
+#### Complete test suite HTML report terminal
+
+![All test cases HTML report terminal output](./screenshots/TestCaseReportTerminal.png)
+
 ## HTML reports
 
 Generate a self-contained HTML report with:
