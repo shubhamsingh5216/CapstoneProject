@@ -239,10 +239,22 @@ The screenshots below document test evidence for each case. Browser and terminal
 
 - **Test:** `test_manager_home_page_links`
 - **Purpose:** Logs in and checks that the Manager and New Customer hyperlinks are displayed.
-- **Evidence to capture:** The Manager Home Page with both links visible.
-- **Screenshot file:** `screenshots/TC5_Manager_Home_Page_Links.png`
 
-![TC5 - Manager Home Page links](screenshots/TC5_Manager_Home_Page_Links.png)
+#### Test case terminal
+
+![TC5 test case terminal output](./screenshots/TC5TestCaseTerminal.png)
+
+#### Test case output
+
+![TC5 test case output](./screenshots/TC5TestCaseoutput.png)
+
+#### HTML report terminal
+
+![TC5 HTML report terminal output](./screenshots/TC5ReportTerminal.png)
+
+#### HTML report output
+
+![TC5 HTML report output](./screenshots/TC5Report.png)
 
 ## HTML reports
 
