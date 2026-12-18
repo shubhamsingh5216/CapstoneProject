@@ -2,8 +2,6 @@
 
 Automated UI tests for the Guru99 Bank demo application, built with Python, Selenium WebDriver, Pytest, and the Page Object Model (POM). The suite checks the login page, signs in with credentials supplied from an Excel workbook, and verifies the manager page.
 
-> **Note:** These tests use the public Guru99 demo site. The site, its test accounts, and its availability are managed externally and may change. Use credentials that are valid for the demo environment; do not use personal or production credentials.
-
 ## Contents
 
 - [Features](#features)
