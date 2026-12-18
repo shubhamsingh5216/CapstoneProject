@@ -194,6 +194,10 @@ The screenshots below document test evidence for each case. Browser and terminal
 
 ![TC3 Excel credential data](./screenshots/TC3Excel.png)
 
+#### Credentials screenshot
+
+![TC3 credentials](./screenshots/Credentials.png)
+
 #### Test case terminal
 
 ![TC3 test case terminal output](./screenshots/TC3TestCaseTerminal.png)
