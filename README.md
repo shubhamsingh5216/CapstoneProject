@@ -168,10 +168,22 @@ The screenshots below document test evidence for each case. Browser and terminal
 
 - **Test:** `test_login_page_elements`
 - **Purpose:** Confirms that the User ID field, Password field, LOGIN button, and RESET button are displayed.
-- **Evidence to capture:** The login form with all four elements visible.
-- **Screenshot file:** `screenshots/TC2_Login_Page_Elements.png`
 
-![TC2 - Login page elements](screenshots/TC2_Login_Page_Elements.png)
+#### Test case terminal
+
+![TC2 test case terminal output](./screenshots/TC2TestCaseTerminal.png)
+
+#### Test case output
+
+![TC2 test case output](./screenshots/TC2TestCaseoutput.png)
+
+#### HTML report terminal
+
+![TC2 HTML report terminal output](./screenshots/TC2ReportTerminal.png)
+
+#### HTML report output
+
+![TC2 HTML report output](./screenshots/TC2Reportoutput.png)
 
 ### TC3 — Successful login with Excel credentials
 
