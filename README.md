@@ -189,10 +189,30 @@ The screenshots below document test evidence for each case. Browser and terminal
 
 - **Test:** `test_successful_login`
 - **Purpose:** Reads the credentials from cells A2 and B2 in the workbook, logs in, and checks that the manager page loads with the expected title.
-- **Evidence to capture:** The Manager Home Page after successful login. Do not show the password in the screenshot.
-- **Screenshot file:** `screenshots/TC3_Successful_Login.png`
 
-![TC3 - Successful login](screenshots/TC3_Successful_Login.png)
+#### Excel credential data
+
+![TC3 Excel credential data](./screenshots/TC3Excel.png)
+
+#### Test case terminal
+
+![TC3 test case terminal output](./screenshots/TC3TestCaseTerminal.png)
+
+#### Test case output 1
+
+![TC3 test case output 1](./screenshots/TC3TestCaseoutput1.png)
+
+#### Test case output 2
+
+![TC3 test case output 2](./screenshots/TC3TestCaseoutput2.png)
+
+#### HTML report terminal
+
+![TC3 HTML report terminal output](./screenshots/TC3ReportTerminal.png)
+
+#### HTML report output
+
+![TC3 HTML report output](./screenshots/TC3Reportoutput.png)
 
 ### TC4 — Manager Home Page title
 
